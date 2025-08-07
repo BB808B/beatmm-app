@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Wallet, Plus, Minus, CreditCard, QrCode, History } from 'lucide-react'
+import { Wallet as WalletIcon, Plus, Minus, CreditCard, QrCode, History } from 'lucide-react'
 import RechargeModal from '../components/RechargeModal'
 import WithdrawForm from '../components/WithdrawForm'
 
 export default function Wallet({ balance, updateBalance }) {
   const [showRecharge, setShowRecharge] = useState(false)
   const [showWithdraw, setShowWithdraw] = useState(false)
-  
+
   const [transactions] = useState([
     { id: 1, type: 'gift', amount: -20, desc: '打赏 DJ_音乐人', time: '2024-01-15 14:30' },
     { id: 2, type: 'recharge', amount: +100, desc: '充值', time: '2024-01-15 10:15' },
@@ -33,13 +33,13 @@ export default function Wallet({ balance, updateBalance }) {
       {/* 头部 */}
       <div className="p-6">
         <h1 className="text-2xl font-bold text-white mb-6">我的钱包</h1>
-        
+
         {/* 余额卡片 */}
         <div className="glass-effect rounded-2xl p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
-                <Wallet className="text-white" size={24} />
+                <WalletIcon className="text-white" size={24} />
               </div>
               <div>
                 <p className="text-gray-400">Beat币余额</p>
@@ -48,17 +48,17 @@ export default function Wallet({ balance, updateBalance }) {
             </div>
             <QrCode className="text-gray-400" size={24} />
           </div>
-          
+
           {/* 操作按钮 */}
           <div className="flex space-x-3">
-            <button 
+            <button
               onClick={() => setShowRecharge(true)}
               className="flex-1 bg-primary text-white py-3 rounded-xl font-medium flex items-center justify-center space-x-2"
             >
               <Plus size={20} />
               <span>充值</span>
             </button>
-            <button 
+            <button
               onClick={() => setShowWithdraw(true)}
               className="flex-1 bg-dark-300 text-white py-3 rounded-xl font-medium flex items-center justify-center space-x-2"
             >
@@ -108,7 +108,7 @@ export default function Wallet({ balance, updateBalance }) {
       </div>
 
       {showRecharge && (
-        <RechargeModal 
+        <RechargeModal
           onClose={() => setShowRecharge(false)}
           onRecharge={(amount) => {
             updateBalance(balance + amount)
@@ -118,7 +118,7 @@ export default function Wallet({ balance, updateBalance }) {
       )}
 
       {showWithdraw && (
-        <WithdrawForm 
+        <WithdrawForm
           balance={balance}
           onClose={() => setShowWithdraw(false)}
           onWithdraw={(amount) => {
@@ -130,4 +130,3 @@ export default function Wallet({ balance, updateBalance }) {
     </div>
   )
 }
-
